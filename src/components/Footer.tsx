@@ -8,12 +8,12 @@ interface FooterProps {
 export function Footer({ onNavigate, onOpenSubmit }: FooterProps) {
   return (
     <footer className="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-[#111210] mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
-        <div>
-          Copyright © 2026 <span className="font-serif font-semibold text-[#141414] dark:text-[#F3F3EF]">Vallo Review</span>. Independent Industry &amp; Technical Publication.
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+        <div className="text-center lg:text-left lg:whitespace-nowrap">
+          Copyright © 2026 <span className="font-serif font-semibold text-[#141414] dark:text-[#F3F3EF]">The American Article</span>. Independent Industry Publication.
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
+        <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <button
             type="button"
             onClick={() => onNavigate('magazine')}
@@ -56,6 +56,20 @@ export function Footer({ onNavigate, onOpenSubmit }: FooterProps) {
           >
             Submit Post
           </button>
+          <a
+            href="/api/download-wordpress-theme"
+            download="vallo-review-wp-theme.zip"
+            className="font-semibold text-[#141414] dark:text-[#F3F3EF] hover:text-[#4B5918] dark:hover:text-[#D4DC7A] transition-colors underline underline-offset-4"
+          >
+            WordPress Theme (.zip)
+          </a>
+          <a
+            href="/api/download-theme"
+            download="vallo-review-theme.zip"
+            className="hover:text-[#141414] dark:hover:text-[#F3F3EF] transition-colors underline underline-offset-4"
+          >
+            App Source (.zip)
+          </a>
         </nav>
       </div>
     </footer>

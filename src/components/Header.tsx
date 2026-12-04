@@ -27,7 +27,7 @@ export function Header({ activePage, onNavigate, onOpenSubmit }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#111210]/95 backdrop-blur-sm border-b border-stone-200 dark:border-stone-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 lg:gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#magazine"
@@ -35,15 +35,15 @@ export function Header({ activePage, onNavigate, onOpenSubmit }: HeaderProps) {
             e.preventDefault();
             handleLinkClick('magazine');
           }}
-          className="font-serif text-2xl font-bold tracking-tight text-[#141414] dark:text-[#F3F3EF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6E7F26]"
+          className="font-serif text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-[#141414] dark:text-[#F3F3EF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6E7F26]"
         >
-          Vallo Review
+          The American Article
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activePage === item.id;
@@ -83,7 +83,7 @@ export function Header({ activePage, onNavigate, onOpenSubmit }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden p-2 rounded-md text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+            className="lg:hidden p-2 rounded-md text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -93,7 +93,7 @@ export function Header({ activePage, onNavigate, onOpenSubmit }: HeaderProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-[#111210] px-4 py-3 flex flex-wrap gap-x-6 gap-y-2"
+          className="lg:hidden border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-[#111210] px-4 py-3 flex flex-wrap gap-x-6 gap-y-2"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activePage === item.id;

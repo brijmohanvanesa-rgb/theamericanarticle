@@ -1,5 +1,7 @@
+import { execFileSync } from 'child_process';
 import express from 'express';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { SEED_POSTS } from './src/data/seedPosts';
@@ -146,6 +148,71 @@ async function startServer() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
+  });
+
+  app.get('/api/download-theme', (_req, res) => {
+    const tmpZip = path.join(os.tmpdir(), `vallo-review-theme-${Date.now()}.zip`);
+    try {
+      const pyScript = [
+        'import os, sys, zipfile',
+        'root = sys.argv[1]',
+        'out_path = sys.argv[2]',
+        'top_files = {"index.html", "package.json", "metadata.json", "tsconfig.json", "vite.config.ts", "server.ts", "README.md", ".env.example", ".gitignore"}',
+        'include_dirs = {"src", "public"}',
+        'with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as zf:',
+        '  for name in sorted(top_files):',
+        '    full = os.path.join(root, name)',
+        '    if os.path.isfile(full):',
+        '      zf.write(full, os.path.join("vallo-review-theme", name))',
+        '  for d in sorted(include_dirs):',
+        '    d_path = os.path.join(root, d)',
+        '    if os.path.isdir(d_path):',
+        '      for cur_root, _, files in os.walk(d_path):',
+        '        for f in sorted(files):',
+        '          full = os.path.join(cur_root, f)',
+        '          rel = os.path.relpath(full, root)',
+        '          zf.write(full, os.path.join("vallo-review-theme", rel))',
+      ].join('\n');
+
+      execFileSync('python3', ['-c', pyScript, process.cwd(), tmpZip]);
+      res.download(tmpZip, 'vallo-review-theme.zip', () => {
+        fs.rmSync(tmpZip, { force: true });
+      });
+    } catch {
+      fs.rmSync(tmpZip, { force: true });
+      res.status(500).json({ error: 'Unable to package theme archive.' });
+    }
+  });
+
+  app.get('/api/download-wordpress-theme', (_req, res) => {
+    const wpThemeDir = path.resolve(process.cwd(), 'wordpress-theme', 'vallo-review');
+    if (!fs.existsSync(wpThemeDir)) {
+      res.status(404).json({ error: 'WordPress theme directory not found.' });
+      return;
+    }
+
+    const tmpZip = path.join(os.tmpdir(), `vallo-review-wp-theme-${Date.now()}.zip`);
+    try {
+      const pyScript = [
+        'import os, sys, zipfile',
+        'theme_dir = sys.argv[1]',
+        'out_path = sys.argv[2]',
+        'with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as zf:',
+        '  for cur_root, _, files in os.walk(theme_dir):',
+        '    for f in sorted(files):',
+        '      full = os.path.join(cur_root, f)',
+        '      rel = os.path.relpath(full, theme_dir)',
+        '      zf.write(full, os.path.join("vallo-review", rel))',
+      ].join('\n');
+
+      execFileSync('python3', ['-c', pyScript, wpThemeDir, tmpZip]);
+      res.download(tmpZip, 'vallo-review-wp-theme.zip', () => {
+        fs.rmSync(tmpZip, { force: true });
+      });
+    } catch {
+      fs.rmSync(tmpZip, { force: true });
+      res.status(500).json({ error: 'Unable to package WordPress theme archive.' });
+    }
   });
 
   app.get('/api/posts', (_req, res) => {
